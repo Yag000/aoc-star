@@ -1,5 +1,3 @@
-use chrono::Datelike;
-
 use crate::cli::CommandArgument;
 
 use crate::{AocEntry, config::get_config};
@@ -12,7 +10,7 @@ pub fn run_with_result(
 ) -> Result<String, Box<dyn std::error::Error>> {
     let year = command_argument
         .year
-        .unwrap_or_else(|| config_year().unwrap());
+        .unwrap_or_else(|| config_year().unwrap().into());
 
     let day = command_argument.day.expect("Day is required");
 
@@ -51,7 +49,7 @@ pub fn run_with_result(
 pub(crate) fn config_year() -> Result<i32, Box<dyn std::error::Error>> {
     Ok(get_config()?
         .year
-        .unwrap_or_else(|| chrono::Utc::now().year()))
+        .unwrap_or_else(|| jiff::ZonedDateTime::now().year().into()))
 }
 
 /// Executes the given AocEntry with the provided options.

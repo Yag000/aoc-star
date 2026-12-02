@@ -10,8 +10,6 @@
 
 use std::path::PathBuf;
 
-use chrono::Datelike;
-
 #[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 pub(crate) struct Config {
     pub token: String,
@@ -24,7 +22,7 @@ impl Config {
     ///     - current year for the year
     pub fn from_env() -> Self {
         let token = default_token();
-        let year = Some(chrono::Utc::now().year());
+        let year = Some(jiff::ZonedDateTime::now().year().into());
 
         Config { token, year }
     }
@@ -177,7 +175,7 @@ fn prompt_for_year() -> Result<i32, Box<dyn std::error::Error>> {
     io::stdin().read_line(&mut year_input)?;
     let year_input = year_input.trim();
     if year_input.is_empty() {
-        Ok(chrono::Utc::now().year())
+        Ok(jiff::ZonedDateTime::now().year().into())
     } else {
         let year: i32 = year_input.parse()?;
         Ok(year)
