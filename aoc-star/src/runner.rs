@@ -1,5 +1,3 @@
-use chrono::Datelike;
-
 use crate::cli::CommandArgument;
 
 use crate::{AocEntry, config::get_config};
@@ -51,7 +49,7 @@ pub fn run_with_result(
 pub(crate) fn config_year() -> Result<i32, Box<dyn std::error::Error>> {
     Ok(get_config()?
         .year
-        .unwrap_or_else(|| chrono::Utc::now().year()))
+        .unwrap_or_else(|| jiff::ZonedDateTime::now().year().into()))
 }
 
 /// Executes the given AocEntry with the provided options.
