@@ -10,7 +10,7 @@ pub fn run_with_result(
 ) -> Result<String, Box<dyn std::error::Error>> {
     let year = command_argument
         .year
-        .unwrap_or_else(|| config_year().unwrap().into());
+        .unwrap_or_else(|| config_year().unwrap());
 
     let day = command_argument.day.expect("Day is required");
 
